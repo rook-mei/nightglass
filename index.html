@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NIGHTGLASS - Dark web &amp; threat-actor index</title>
+  <meta name="description" content="A curated, deduplicated index of dark-web forums, markets, ransomware crews, Telegram actors, exploit sources and search engines. Refreshed automatically from deepdarkCTI.">
+  <meta name="theme-color" content="#f6f3ec">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to results</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./" aria-label="NIGHTGLASS home">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="42" height="42">
+        <span class="brand-text">
+          <strong>NIGHTGLASS</strong>
+          <small>dark web &amp; threat-actor index</small>
+        </span>
+      </a>
+      <nav class="masthead-nav" aria-label="Links">
+        <a class="nav-link" href="https://github.com/fastfire/deepdarkCTI" target="_blank" rel="noopener">source</a>
+        <a class="nav-link" href="https://github.com/ovulndeveloper/nightglass" target="_blank" rel="noopener">github</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">index no. 001 <span class="dot-sep">·</span> updated <span id="updated">…</span></p>
+      <h1>Watch the dark web<br><em>without</em> getting lost in it.</h1>
+      <p class="lede">
+        A curated, deduplicated index of forums, markets, ransomware crews, Telegram actors,
+        exploit sources and dark-web search engines - collected from
+        <a href="https://github.com/fastfire/deepdarkCTI" target="_blank" rel="noopener">deepdarkCTI</a>
+        and refreshed automatically.
+      </p>
+      <dl class="stats" aria-label="Index summary">
+        <div class="stat"><dt>sources</dt><dd id="stat-total">0</dd></div>
+        <div class="stat"><dt>categories</dt><dd id="stat-cats">0</dd></div>
+        <div class="stat"><dt>online now</dt><dd id="stat-online">0</dd></div>
+        <div class="stat"><dt>last check</dt><dd id="stat-checked">-</dd></div>
+      </dl>
+    </section>
+
+    <section class="controls wrap" aria-label="Search and filters">
+      <div class="search-row">
+        <label class="search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="q" type="search" placeholder="Search name, description or domain…" autocomplete="off" spellcheck="false" aria-label="Search the index">
+          <kbd>/</kbd>
+        </label>
+        <label class="select">
+          <span>status</span>
+          <select id="status">
+            <option value="all">any status</option>
+            <option value="online">online</option>
+            <option value="offline">offline</option>
+            <option value="expired">expired</option>
+            <option value="unknown">unknown</option>
+          </select>
+        </label>
+        <label class="select">
+          <span>sort</span>
+          <select id="sort">
+            <option value="default">index order</option>
+            <option value="name">name A-Z</option>
+            <option value="status">status</option>
+            <option value="checked">recently checked</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="chips" id="categories" role="group" aria-label="Categories"></div>
+    </section>
+
+    <section class="wrap results-wrap" id="results">
+      <div class="results-head">
+        <h2 id="result-title">All sources</h2>
+        <p class="result-count" id="result-count">loading…</p>
+      </div>
+
+      <div id="grid" class="grid" aria-live="polite"></div>
+
+      <div id="skeleton" class="grid" aria-hidden="true">
+        <div class="card card-skeleton"></div>
+        <div class="card card-skeleton"></div>
+        <div class="card card-skeleton"></div>
+        <div class="card card-skeleton"></div>
+        <div class="card card-skeleton"></div>
+        <div class="card card-skeleton"></div>
+      </div>
+
+      <div id="empty" class="empty" hidden>
+        <p class="empty-title">Nothing matches that.</p>
+        <p>Try a shorter search, or clear the filters.</p>
+        <button id="clear-filters" class="btn" type="button">Clear filters</button>
+      </div>
+
+      <div class="load-more-wrap">
+        <button id="load-more" class="btn load-more" type="button" hidden>Load more</button>
+      </div>
+      <div id="sentinel" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>
+      Built by <a href="https://github.com/ovulndeveloper" target="_blank" rel="noopener">OnionVuln</a>.
+      Data from <a href="https://github.com/fastfire/deepdarkCTI" target="_blank" rel="noopener">deepdarkCTI</a>
+      (GPL-3.0), refreshed daily. Statuses are live checks of public pages.
+    </p>
+    <p class="fine">For defensive research only. Links point to third-party sites - never open them on a machine you care about.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

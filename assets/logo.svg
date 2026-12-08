@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="NIGHTGLASS logo">
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d6a24a"/>
+      <stop offset=".55" stop-color="#e9e5da"/>
+      <stop offset="1" stop-color="#6fbf9b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="62%">
+      <stop offset="0" stop-color="#6fbf9b" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#6fbf9b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0 H0 V32" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="#0b0f14" stroke="#1f2a37" stroke-width="4"/>
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#grid)"/>
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#glow)"/>
+
+  <circle cx="256" cy="256" r="170" fill="none" stroke="url(#ring)" stroke-width="5" stroke-opacity=".85"/>
+
+  <!-- eye -->
+  <path d="M134 256 Q256 136 378 256 Q256 376 134 256 Z"
+        fill="#0f151d" stroke="#d6a24a" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- iris -->
+  <circle cx="256" cy="256" r="74" fill="#111a24" stroke="#6fbf9b" stroke-width="5"/>
+  <g stroke="#6fbf9b" stroke-opacity=".5" stroke-width="2" stroke-linecap="round">
+    <path d="M256 182 v20 M256 310 v20 M182 256 h20 M310 256 h20"/>
+    <path d="M204 204 l14 14 M294 294 l14 14 M308 204 l-14 14 M218 294 l-14 14"/>
+  </g>
+
+  <!-- keyhole pupil -->
+  <circle cx="256" cy="244" r="21" fill="#d6a24a"/>
+  <path d="M247 259 h18 l-4.5 32 h-9 z" fill="#d6a24a"/>
+
+  <!-- glint -->
+  <circle cx="232" cy="228" r="9" fill="#ffffff" fill-opacity=".18"/>
+</svg>
